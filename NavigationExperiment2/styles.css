@@ -28,6 +28,10 @@
   --mint-bottom: #98fac4;
   --purple-top: #e1cafb;
   --purple-bottom: #d4b7f6;
+  --icon-mint-top: var(--mint-top);
+  --icon-mint-bottom: var(--mint-bottom);
+  --icon-purple-top: var(--purple-top);
+  --icon-purple-bottom: var(--purple-bottom);
   --icon-ink: #0a132b;
   --shadow: 0 2px 4px rgb(30 50 80 / 4%), 0 6px 14px rgb(30 50 80 / 6%);
   --panel-shadow: 0 12px 40px rgb(20 43 72 / 16%);
@@ -56,6 +60,11 @@
   --mint-bottom: #a5f7cc;
   --purple-top: #e6cefc;
   --purple-bottom: #d9bdf5;
+  /* More saturated icon tiles read clearly against the deep blue surfaces. */
+  --icon-mint-top: #9af0bd;
+  --icon-mint-bottom: #72dfa2;
+  --icon-purple-top: #d0aaf3;
+  --icon-purple-bottom: #b68ce5;
   --shadow: 0 2px 4px rgb(0 0 0 / 12%), 0 6px 14px rgb(0 0 0 / 16%);
   --panel-shadow: 0 12px 40px rgb(0 0 0 / 30%);
 }
@@ -114,8 +123,8 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; strok
 .search-result-list { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .search-result { display: flex; align-items: center; gap: calc(10 * var(--search-unit)); width: 100%; min-height: calc(64 * var(--search-unit)); padding: calc(10 * var(--search-unit)); border: 0; border-radius: calc(8 * var(--search-unit)); background: transparent; text-align: left; }
 .search-result:hover, .search-result[aria-selected='true'] { background: color-mix(in srgb, var(--mint-bottom) 14%, var(--tile)); }
-.search-result-icon { display: grid; place-items: center; flex: none; width: calc(32 * var(--search-unit)); height: calc(32 * var(--search-unit)); border-radius: calc(8 * var(--search-unit)); background: linear-gradient(135deg, var(--mint-top), var(--mint-bottom)); color: var(--icon-ink); }
-.search-result--purple .search-result-icon { background: linear-gradient(135deg, var(--purple-top), var(--purple-bottom)); }
+.search-result-icon { display: grid; place-items: center; flex: none; width: calc(32 * var(--search-unit)); height: calc(32 * var(--search-unit)); border-radius: calc(8 * var(--search-unit)); background: linear-gradient(135deg, var(--icon-mint-top), var(--icon-mint-bottom)); color: var(--icon-ink); }
+.search-result--purple .search-result-icon { background: linear-gradient(135deg, var(--icon-purple-top), var(--icon-purple-bottom)); }
 .search-result-icon svg { width: calc(22 * var(--search-unit)); height: calc(22 * var(--search-unit)); }
 .search-result-copy { display: flex; flex: 1; flex-direction: column; gap: calc(2 * var(--search-unit)); min-width: 0; }
 .search-result-title { font-size: calc(16 * var(--search-unit)); line-height: 1.25; font-weight: 700; }
@@ -159,9 +168,11 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; strok
 }
 .tile[aria-pressed='true'] { border-color: var(--selected); box-shadow: var(--shadow), inset 0 0 0 1.5px var(--selected), 0 0 0 1px var(--selected); }
 .tile:hover { border-color: var(--selected); filter: brightness(1.015); }
-.tile-icon { display: grid; place-items: center; flex: none; width: 56px; height: 48px; border-radius: 13px; background: linear-gradient(135deg, var(--mint-top), var(--mint-bottom)); color: var(--icon-ink); }
+.tile-icon { display: grid; place-items: center; flex: none; width: 56px; height: 48px; border-radius: 13px; background: linear-gradient(135deg, var(--icon-mint-top), var(--icon-mint-bottom)); color: var(--icon-ink); }
+:root[data-theme='dark'] .tile-icon { box-shadow: 0 0 0 1px rgb(255 255 255 / 10%), 0 3px 12px color-mix(in srgb, var(--icon-mint-bottom) 18%, transparent); }
 .tile-icon svg { width: 36px; height: 36px; stroke-width: 1.65; }
-.tile--purple .tile-icon { background: linear-gradient(135deg, var(--purple-top), var(--purple-bottom)); }
+.tile--purple .tile-icon { background: linear-gradient(135deg, var(--icon-purple-top), var(--icon-purple-bottom)); }
+:root[data-theme='dark'] .tile--purple .tile-icon { box-shadow: 0 0 0 1px rgb(255 255 255 / 10%), 0 3px 12px color-mix(in srgb, var(--icon-purple-bottom) 20%, transparent); }
 .tile-copy { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; min-width: 0; }
 .tile-title { display: block; font-size: 22px; line-height: 1.15; font-weight: 800; letter-spacing: -.65px; text-align: center; text-wrap: balance; }
 .tile-description { display: block; color: var(--tile-description); font-size: 15px; line-height: 1.25; font-weight: 400; letter-spacing: -.2px; text-align: center; text-wrap: pretty; }
