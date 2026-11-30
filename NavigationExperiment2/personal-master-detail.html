@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f7fa" />
+  <title>Personal – Master-Detail-Prototyp</title>
+  <style>
+    @font-face{font-family:Inter;src:url('./assets/fonts/InterVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+    :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#182538;background:#f5f7fa;font-synthesis:none;font-optical-sizing:auto;--ink:#182538;--muted:#66758a;--line:#e1e7ef;--surface:#fff;--soft:#f7f9fc;--accent:#3278df;--accent-soft:#edf4ff;--green:#22875b;--green-soft:#e9f6ef;--shadow:0 4px 18px rgb(20 43 72 / 5%);})
+    *{box-sizing:border-box}body{margin:0;min-width:320px;background:#f5f7fa;color:var(--ink)}button,input{font:inherit}button{color:inherit}
+    .topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(24px,calc((100vw - 1280px)/2));gap:14px}.brand-mark{width:30px;height:30px;border-radius:9px;background:#347be1;color:#fff;display:grid;place-items:center;font-weight:750;font-size:17px}.brand{font-size:19px;font-weight:750;letter-spacing:-.4px}.divider{height:28px;width:1px;background:var(--line);margin:0 5px}.crumb{font-size:14px;color:var(--muted)}
+    main{max-width:1280px;margin:0 auto;padding:40px 24px 56px}.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}.eyebrow{margin:0 0 7px;color:var(--muted);font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.page-heading h1{font-size:30px;line-height:1.2;letter-spacing:-.8px;margin:0;font-weight:730}.lead{font-size:14px;color:var(--muted);margin:7px 0 0;line-height:1.45}.count-label{font-size:13px;color:var(--muted);white-space:nowrap}
+    .workspace{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:stretch;min-height:630px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+    .master{padding:16px 12px;display:flex;flex-direction:column;min-height:630px}.master-head{padding:0 4px 14px}.master-head h2{font-size:15px;margin:0 0 12px;font-weight:700}.search{width:100%;height:40px;border:1px solid var(--line);border-radius:8px;padding:0 12px 0 36px;color:var(--ink);outline:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23738397' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") no-repeat 11px center;font-size:13px}.search:focus{border-color:#7da8e8;box-shadow:0 0 0 3px rgb(50 120 223 / 12%)}.employee-list{display:flex;flex-direction:column;gap:3px;overflow:auto}.employee{width:100%;display:flex;align-items:center;gap:11px;text-align:left;border:0;border-radius:8px;background:transparent;padding:10px 8px;cursor:pointer;transition:background .15s}.employee:hover{background:#f5f8fc}.employee[aria-current="true"]{background:var(--accent-soft)}.avatar{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e9f0fa;color:#3c659c;font-size:13px;font-weight:700}.employee:nth-child(3n) .avatar{background:#f2ebfb;color:#7754a5}.employee:nth-child(3n + 2) .avatar{background:#e8f5ef;color:#397d5d}.emp-copy{min-width:0;flex:1}.emp-name{display:block;font-size:13px;line-height:1.35;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.emp-role{display:block;color:var(--muted);font-size:11px;line-height:1.4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rel-count{flex:none;min-width:25px;height:23px;padding:0 6px;border-radius:12px;background:#f0f3f7;color:#647286;font-size:11px;display:grid;place-items:center}.employee[aria-current="true"] .rel-count{background:#dceaff;color:#315f9d}.empty-list{padding:20px 8px;color:var(--muted);font-size:13px;display:none}
+    .detail{padding:22px 24px;min-width:0}.detail-top{display:flex;align-items:center;gap:15px;padding-bottom:18px;border-bottom:1px solid var(--line)}.mobile-back{display:none;border:0;background:transparent;color:var(--accent);font-size:13px;font-weight:600;padding:6px 0;cursor:pointer}.profile-avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#e9f0fa;color:#3c659c;font-size:17px;font-weight:700;flex:none}.identity{min-width:0;flex:1}.identity h2{font-size:20px;line-height:1.25;letter-spacing:-.3px;margin:0;font-weight:700}.identity p{font-size:13px;color:var(--muted);margin:5px 0 0}.status{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:20px;background:var(--green-soft);color:var(--green);font-size:11px;font-weight:650;white-space:nowrap}.status:before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+    .relation-overview{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:16px 0 14px}.overview-label{font-size:12px;color:var(--muted);margin-right:2px}.metric{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;color:#4d5b6e;font-size:12px;background:#fff}.metric strong{color:var(--ink);font-size:12px;font-weight:700}
+    .tabs{display:flex;align-items:center;gap:3px;overflow:auto;border-bottom:1px solid var(--line);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{position:relative;flex:none;border:0;background:transparent;padding:11px 12px 12px;color:var(--muted);font-size:13px;font-weight:550;cursor:pointer;white-space:nowrap}.tab:hover{color:var(--ink)}.tab[aria-selected="true"]{color:var(--accent);font-weight:700}.tab[aria-selected="true"]:after{content:"";position:absolute;bottom:-1px;height:2px;background:var(--accent);left:10px;right:10px}.tab-count{font-size:11px;color:#8490a0;margin-left:4px}.tab[aria-selected="true"] .tab-count{color:var(--accent)}
+    .relation-panel{padding-top:16px}.relation-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 8px}.relation-caption h3{font-size:13px;margin:0;font-weight:650}.relation-caption span{font-size:11px;color:var(--muted)}.relation-list{border:1px solid var(--line);border-radius:9px;overflow:hidden}.relation-row{width:100%;min-height:58px;display:flex;align-items:center;gap:12px;padding:10px 13px;background:#fff;border:0;border-bottom:1px solid #edf0f4;text-align:left;cursor:pointer}.relation-row:last-child{border-bottom:0}.relation-row:hover{background:#fafcff}.relation-icon{width:30px;height:30px;border-radius:8px;background:#f0f5fc;color:#5377a4;display:grid;place-items:center;flex:none;font-size:12px;font-weight:700}.relation-copy{min-width:0;flex:1}.relation-name{display:block;font-size:13px;font-weight:620;line-height:1.35}.relation-meta{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.35}.row-arrow{color:#97a2b0;font-size:18px;line-height:1}.no-relations{padding:26px 16px;color:var(--muted);font-size:13px;text-align:center}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:10px 15px;border-radius:8px;background:#1d2b3a;color:#fff;font-size:13px;box-shadow:0 8px 24px #10203030;opacity:0;pointer-events:none;transition:opacity .18s;z-index:10}.toast.show{opacity:1}
+    @media(max-width:850px){main{padding:30px 18px 40px}.workspace{grid-template-columns:265px minmax(0,1fr);gap:12px}.master{min-height:600px}.detail{padding:19px}.tabs{margin-inline:-4px}.tab{padding-inline:9px}}
+    @media(max-width:640px){.topbar{height:58px;padding:0 16px;gap:10px}.brand{font-size:17px}.divider{height:22px;margin:0 2px}.crumb{font-size:13px}main{padding:24px 14px 28px}.page-heading{align-items:flex-start;margin-bottom:17px}.page-heading h1{font-size:25px}.lead{font-size:13px;max-width:250px}.count-label{padding-top:27px;font-size:11px}.workspace{display:block;min-height:0}.panel{border-radius:10px}.master{min-height:0;padding:13px 10px;display:none}.detail{display:none;padding:15px 14px 20px}.workspace[data-mobile-view="list"] .master{display:flex}.workspace[data-mobile-view="list"] .detail{display:none}.workspace[data-mobile-view="detail"] .master{display:none}.workspace[data-mobile-view="detail"] .detail{display:block}.master-head{padding-bottom:10px}.master-head h2{margin-bottom:10px}.employee-list{max-height:calc(100dvh - 225px);overflow:auto}.employee{padding:9px 7px}.detail-top{align-items:flex-start;gap:11px;padding-bottom:14px;flex-wrap:wrap}.mobile-back{display:block;flex-basis:100%;text-align:left;padding:0 0 2px}.profile-avatar{width:46px;height:46px;font-size:15px}.identity h2{font-size:18px}.identity p{font-size:12px}.status{margin-left:auto;font-size:10px}.relation-overview{gap:6px;padding:13px 0 10px}.overview-label{width:100%;margin-bottom:1px}.metric{padding:5px 7px;font-size:11px}.metric strong{font-size:11px}.tabs{margin:0 -7px}.tab{padding:10px 8px 11px;font-size:12px}.relation-panel{padding-top:13px}.relation-row{min-height:55px;padding:9px 10px}.relation-name{font-size:12px}.relation-meta{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  
+    /* Ruhiger Klarwerk-Look: mehr Hierarchie und klare Zustände, ohne Zusatzfunktionen. */
+    body{background:radial-gradient(ellipse at 10% -5%,#eaf2ff 0,transparent 34%),linear-gradient(135deg,#f4f7fb 0%,#f8fafc 55%,#eef3fa 100%)}
+    .topbar{box-shadow:0 1px 4px rgb(25 44 68 / 4%);background:rgb(255 255 255 / 94%)}
+    .brand-mark{position:relative;font-size:0;background:transparent}
+    .brand-mark:before,.brand-mark:after{content:"";position:absolute;width:12px;height:20px;background:linear-gradient(145deg,#00e578,#00bb67);border-radius:12px 2px 12px 2px;transform:skewY(-9deg)}
+    .brand-mark:before{left:3px;top:5px}.brand-mark:after{left:15px;top:7px;opacity:.9}
+    main{max-width:1240px;padding-top:42px}
+    .page-heading{margin-bottom:22px}.page-heading h1{font-size:32px;letter-spacing:-1px}.eyebrow{color:#57708e}
+    .count-label{padding:7px 11px;border:1px solid #dce6f3;border-radius:20px;background:#fff;color:#53667e;font-size:12px;box-shadow:0 2px 7px rgb(29 57 91 / 4%)}
+    .workspace{gap:16px;min-height:650px}.panel{border-color:#dce4ee;border-radius:14px;box-shadow:0 6px 20px rgb(27 49 78 / 5%)}
+    .master{padding:17px 12px;background:linear-gradient(180deg,#fff 0%,#fcfdff 100%)}.master-head h2{font-size:14px;letter-spacing:.01em}
+    .search{height:42px;border-color:#dce4ee;background-color:#fbfcfe}.employee{position:relative;padding:10px 9px;min-height:58px}.employee[aria-current="true"]{background:linear-gradient(90deg,#edf4ff,#f4f8ff);box-shadow:inset 3px 0 #347be1}
+    .employee[aria-current="true"] .emp-name{color:#1d4e91}.avatar{box-shadow:inset 0 0 0 1px rgb(40 69 105 / 5%)}
+    .rel-count{font-variant-numeric:tabular-nums;font-weight:650}
+    .detail{padding:22px 24px 25px}.detail-top{margin:-22px -24px 0;padding:22px 24px 18px;background:linear-gradient(112deg,#f5f9ff 0%,#fff 76%);border-radius:14px 14px 0 0}
+    .profile-avatar{box-shadow:0 2px 8px rgb(31 64 107 / 9%),inset 0 0 0 1px rgb(38 65 100 / 5%);font-size:16px}.identity h2{font-size:21px;letter-spacing:-.5px}.identity p{font-size:12px}
+    .status{padding:6px 10px}.relation-overview{padding-top:16px;padding-bottom:15px;gap:7px}.overview-label{font-weight:600;color:#718095;margin-right:4px}
+    .metric{border-color:#e1e8f1;background:#fbfcfe;border-radius:8px;padding:6px 10px;color:#5d6d81}.metric strong{color:#263950}
+    .tabs{border-bottom-color:#dce4ee}.tab{padding-top:12px;padding-bottom:13px}.tab[aria-selected="true"]{color:#2869bf}.tab[aria-selected="true"]:after{height:3px;border-radius:3px 3px 0 0;background:#347be1}
+    .relation-caption{margin-bottom:9px}.relation-caption h3{font-size:13px;letter-spacing:.01em}.relation-list{border-color:#e1e7ef;border-radius:10px}.relation-row{min-height:61px;padding:10px 14px;transition:background .15s ease}.relation-row:hover{background:#f6f9fd}.relation-icon{width:32px;height:32px;border:1px solid #e3ebf6;background:linear-gradient(145deg,#f3f7fd,#eaf1fb);color:#4671a8;font-size:11px}.relation-name{font-size:13px}.relation-meta{font-size:11px}.row-arrow{font-size:21px;color:#a2adba;transition:transform .15s,color .15s}.relation-row:hover .row-arrow{color:#347be1;transform:translateX(2px)}
+    .toast{box-shadow:0 8px 28px rgb(16 32 48 / 22%)}
+    @media(max-width:850px){main{padding-top:32px}}
+    @media(max-width:640px){main{padding-top:23px}.page-heading h1{font-size:27px}.workspace{gap:0}.master,.detail{border-radius:12px}.detail{padding:16px 14px 21px}.detail-top{margin:-16px -14px 0;padding:17px 14px 14px;border-radius:12px 12px 0 0}.profile-avatar{width:46px;height:46px}.relation-overview{padding-top:13px}.metric{background:#fff}.relation-row{min-height:57px}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><span class="brand-mark" aria-hidden="true">K</span><span class="brand">Klarwerk</span><span class="divider" aria-hidden="true"></span><span class="crumb">Personal</span></header>
+  <main>
+    <div class="page-heading"><div><p class="eyebrow">Organisation</p><h1>Mitarbeitende</h1><p class="lead">Personen und ihre Verknüpfungen im Unternehmen.</p></div><span class="count-label" id="employee-count">6 Mitarbeitende</span></div>
+    <div class="workspace" id="workspace" data-mobile-view="list">
+      <aside class="panel master" aria-label="Mitarbeiterliste">
+        <div class="master-head"><h2>Alle Mitarbeitenden</h2><label class="sr-only" for="employee-search">Mitarbeitende suchen</label><input class="search" id="employee-search" type="search" placeholder="Name oder Rolle suchen" autocomplete="off"></div>
+        <div class="employee-list" id="employee-list"></div><p class="empty-list" id="empty-list">Keine passenden Mitarbeitenden gefunden.</p>
+      </aside>
+      <section class="panel detail" aria-label="Mitarbeiterdetails">
+        <div class="detail-top"><button class="mobile-back" id="back-button" type="button">‹ Alle Mitarbeitenden</button><div class="profile-avatar" id="profile-avatar">ML</div><div class="identity"><h2 id="profile-name">Mia Lehmann</h2><p id="profile-role">Projektleitung · Vertrieb</p></div><span class="status" id="profile-status">Aktiv</span></div>
+        <div class="relation-overview" id="relation-overview"></div>
+        <div class="tabs" id="relation-tabs" role="tablist" aria-label="Relationstyp"></div>
+        <section class="relation-panel" id="relation-panel" role="tabpanel" aria-live="polite"></section>
+      </section>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const employees = [
+      {id:'mia',name:'Mia Lehmann',initials:'ML',role:'Projektleitung',team:'Vertrieb',status:'Aktiv',relations:{Teams:[['Vertrieb','Team · 8 Personen'],['Produkt & Design','Team · 5 Personen']],Projekte:[['Website-Relaunch','Projektleitung · 4 Mitarbeitende'],['Kundenportal','Projektmitglied · 6 Mitarbeitende'],['CRM-Migration','Projektleitung · 3 Mitarbeitende'],['Markenauftritt 2026','Projektmitglied · 5 Mitarbeitende']],Aufgaben:[['Anforderungen abstimmen','Kundenportal · Fällig morgen'],['Review vorbereiten','Website-Relaunch · Fällig 3. Dez.'],['Budget bestätigen','CRM-Migration · In Bearbeitung']],Zeiterfassung:[['November 2026','36 Einträge · 128,5 Stunden'],['Oktober 2026','42 Einträge · 151 Stunden']],Weitere:[['Nordlicht Studio','Kundenverantwortung · Kunde'],['Reisekosten Zürich','Antrag · Freigabe offen'],['Projektplan.pdf','Erstellt von Mia · Dokument']] }},
+      {id:'noah',name:'Noah Keller',initials:'NK',role:'Softwareentwickler',team:'Produkt & Design',status:'Aktiv',relations:{Teams:[['Produkt & Design','Team · 5 Personen']],Projekte:[['Kundenportal','Technische Umsetzung · 6 Mitarbeitende'],['CRM-Migration','Projektmitglied · 3 Mitarbeitende']],Aufgaben:[['Login-Flow umsetzen','Kundenportal · In Bearbeitung'],['Datenimport prüfen','CRM-Migration · Fällig heute']],Zeiterfassung:[['November 2026','31 Einträge · 119 Stunden']],Weitere:[['Laptop NB-14','Zugewiesene Anlage · Seit März 2025'],['API-Fehler untersuchen','Support-Ticket · Zugewiesen']] }},
+      {id:'lea',name:'Lea Baumann',initials:'LB',role:'Kundenberaterin',team:'Vertrieb',status:'Aktiv',relations:{Teams:[['Vertrieb','Team · 8 Personen']],Projekte:[['Website-Relaunch','Kundenfeedback · 4 Mitarbeitende']],Aufgaben:[['Angebot aktualisieren','Nordlicht Studio · Fällig heute'],['Rückruf vereinbaren','Bergwerk AG · Offen']],Zeiterfassung:[['November 2026','28 Einträge · 104 Stunden']],Weitere:[['Nordlicht Studio','Kundenverantwortung · Kunde'],['Angebot A-2408','Verantwortlich · Angebot']] }},
+      {id:'jonas',name:'Jonas Frei',initials:'JF',role:'Finanzspezialist',team:'Finanzen',status:'Aktiv',relations:{Teams:[['Finanzen','Team · 4 Personen']],Projekte:[['CRM-Migration','Finanzcontrolling · 3 Mitarbeitende']],Aufgaben:[['Rechnung prüfen','Website-Relaunch · Fällig morgen']],Zeiterfassung:[['November 2026','24 Einträge · 91 Stunden']],Weitere:[['Rechnung R-1092','Zur Prüfung · Rechnung'],['Reisekosten Bern','Genehmigt · Reiseantrag']] }},
+      {id:'sara',name:'Sara Meier',initials:'SM',role:'People & Culture',team:'Personal',status:'Aktiv',relations:{Teams:[['Personal','Team · 3 Personen']],Projekte:[['Onboarding 2026','Verantwortlich · 3 Mitarbeitende']],Aufgaben:[['Eintritt vorbereiten','Onboarding 2026 · Offen']],Zeiterfassung:[['November 2026','22 Einträge · 84 Stunden']],Weitere:[['Onboarding-Checkliste','Erstellt von Sara · Dokument'],['Ferienantrag NK-26','Zur Freigabe · Antrag']] }},
+      {id:'elias',name:'Elias Roth',initials:'ER',role:'Support-Spezialist',team:'Support',status:'Abwesend',relations:{Teams:[['Support','Team · 6 Personen']],Projekte:[['Kundenportal','Support-Bereitschaft · 6 Mitarbeitende']],Aufgaben:[['FAQ überarbeiten','Wissensbereich · Offen']],Zeiterfassung:[['November 2026','18 Einträge · 69 Stunden']],Weitere:[['Drucker verbindet nicht','Support-Ticket · Gelöst']] }}
+    ];
+    const relationTypes=['Teams','Projekte','Aufgaben','Zeiterfassung','Weitere'];
+    const workspace=document.getElementById('workspace');
+    const list=document.getElementById('employee-list');
+    const search=document.getElementById('employee-search');
+    let selectedId='mia',activeType='Projekte',toastTimer;
+    const initialsColor={'mia':'#e9f0fa','noah':'#e8f5ef','lea':'#f2ebfb','jonas':'#fff2e5','sara':'#eaf3fb','elias':'#edf0f4'};
+    function selected(){return employees.find(person=>person.id===selectedId)||employees[0]}
+    function totalRelations(person){return Object.values(person.relations).reduce((sum,items)=>sum+items.length,0)}
+    function showToast(message){const node=document.getElementById('toast');node.textContent=message;node.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove('show'),2100)}
+    function renderList(){
+      const query=search.value.trim().toLocaleLowerCase('de');
+      const filtered=employees.filter(person=>`${person.name} ${person.role} ${person.team}`.toLocaleLowerCase('de').includes(query));
+      list.replaceChildren();
+      filtered.forEach(person=>{const button=document.createElement('button');button.type='button';button.className='employee';button.setAttribute('aria-current',String(person.id===selectedId));button.innerHTML=`<span class="avatar">${person.initials}</span><span class="emp-copy"><span class="emp-name">${person.name}</span><span class="emp-role">${person.role} · ${person.team}</span></span><span class="rel-count" aria-label="${totalRelations(person)} Verknüpfungen">${totalRelations(person)}</span>`;button.addEventListener('click',()=>selectEmployee(person.id));list.append(button)});
+      document.getElementById('empty-list').style.display=filtered.length?'none':'block';
+      document.getElementById('employee-count').textContent=`${filtered.length} von ${employees.length} Mitarbeitenden`;
+    }
+    function renderEmployee(){
+      const person=selected();
+      document.getElementById('profile-avatar').textContent=person.initials;
+      document.getElementById('profile-avatar').style.background=initialsColor[person.id];
+      document.getElementById('profile-name').textContent=person.name;
+      document.getElementById('profile-role').textContent=`${person.role} · ${person.team}`;
+      const status=document.getElementById('profile-status');status.textContent=person.status;status.style.background=person.status==='Aktiv'?'var(--green-soft)':'#fff4e5';status.style.color=person.status==='Aktiv'?'var(--green)':'#986319';
+      const overview=document.getElementById('relation-overview');overview.replaceChildren();const label=document.createElement('span');label.className='overview-label';label.textContent='Verknüpfungen';overview.append(label);
+      relationTypes.forEach(type=>{const count=(person.relations[type]||[]).length;if(!count)return;const chip=document.createElement('span');chip.className='metric';chip.innerHTML=`<strong>${count}</strong> ${type}`;overview.append(chip)});
+      renderTabs();renderRelations();renderList();
+    }
+    function renderTabs(){const tabs=document.getElementById('relation-tabs');tabs.replaceChildren();relationTypes.forEach(type=>{const count=(selected().relations[type]||[]).length;const button=document.createElement('button');button.type='button';button.className='tab';button.setAttribute('role','tab');button.setAttribute('aria-selected',String(type===activeType));button.innerHTML=`${type}<span class="tab-count">${count}</span>`;button.addEventListener('click',()=>{activeType=type;renderTabs();renderRelations()});tabs.append(button)})}
+    function renderRelations(){
+      const panel=document.getElementById('relation-panel');panel.replaceChildren();const person=selected();const items=person.relations[activeType]||[];
+      const caption=document.createElement('div');caption.className='relation-caption';caption.innerHTML=`<h3>${activeType}</h3><span>${items.length} ${items.length===1?'Eintrag':'Einträge'}</span>`;panel.append(caption);
+      if(!items.length){const empty=document.createElement('div');empty.className='relation-list no-relations';empty.textContent='Keine verknüpften Datensätze.';panel.append(empty);return}
+      const container=document.createElement('div');container.className='relation-list';items.forEach((item,index)=>{const row=document.createElement('button');row.type='button';row.className='relation-row';const marker=activeType==='Projekte'?'P':activeType==='Aufgaben'?'A':activeType==='Teams'?'T':activeType==='Zeiterfassung'?'Z':item[1].charAt(0);row.innerHTML=`<span class="relation-icon" aria-hidden="true">${marker}</span><span class="relation-copy"><span class="relation-name">${item[0]}</span><span class="relation-meta">${item[1]}</span></span><span class="row-arrow" aria-hidden="true">›</span>`;row.addEventListener('click',()=>showToast(`«${item[0]}» geöffnet`));container.append(row)});panel.append(container);
+    }
+    function selectEmployee(id){selectedId=id;activeType='Projekte';renderEmployee();if(window.matchMedia('(max-width: 640px)').matches)workspace.dataset.mobileView='detail'}
+    search.addEventListener('input',renderList);
+    document.getElementById('back-button').addEventListener('click',()=>{workspace.dataset.mobileView='list';search.focus({preventScroll:true})});
+    renderEmployee();
+  </script>
+</body>
+</html>
+
+
